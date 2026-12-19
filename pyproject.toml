@@ -38,6 +38,7 @@ dev = [
     "pytest-asyncio>=0.21.0",
     "black>=23.0.0",
     "ruff>=0.1.0",
+    "pre-commit>=4.0.0",
     "mypy>=1.5.0",
 ]
 
@@ -68,10 +69,12 @@ include = [
 line-length = 88
 target-version = ['py312']
 
-# Ruff linter configuration
+# Ruff linter and formatter configuration
 [tool.ruff]
 target-version = "py312"
 line-length = 88
+
+[tool.ruff.lint]
 select = [
     "E",  # pycodestyle errors
     "W",  # pycodestyle warnings

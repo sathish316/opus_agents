@@ -1,0 +1,14 @@
+# Pre-commit hooks for Python style checks with ruff.
+# Settings (rules, line length, target version) come from pyproject.toml.
+#
+# Setup:   uv run pre-commit install
+# Run all: uv run pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      # Lint and apply safe fixes (import sorting, pyupgrade, etc.)
+      - id: ruff-check
+        args: [--fix]
+      # Format code (black-compatible)
+      - id: ruff-format

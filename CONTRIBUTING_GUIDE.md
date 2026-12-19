@@ -4,7 +4,25 @@
 2. Create a feature branch
 3. Make your changes
 4. Run tests: `uv run pytest`
-5. Submit a pull request
+5. Run the linters: `uv run pre-commit run --all-files`
+6. Submit a pull request
+
+## Code style and pre-commit hooks
+
+Python style rules are enforced with [ruff](https://docs.astral.sh/ruff/), configured in `pyproject.toml` under `[tool.ruff]` and `[tool.ruff.lint]`.
+The hooks in `.pre-commit-config.yaml` run `ruff check --fix` and `ruff format` on the files in each commit.
+
+```bash
+# Install dev dependencies (ruff, pre-commit, pytest, ...)
+uv sync --extra dev
+
+# Install the git hook once per clone
+uv run pre-commit install
+
+# Lint and format manually
+uv run ruff check . --fix
+uv run ruff format .
+```
 
 ## Tech stacks
 
