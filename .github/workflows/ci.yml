@@ -1,0 +1,30 @@
+name: Python CI
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - name: Run Ruff hooks on changed files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git rev-parse --verify --quiet "$BASE^{commit}"; then
+            BASE=$(git rev-list --max-parents=0 HEAD | head -1)
+          fi
+          uv run pre-commit run --from-ref "$BASE" --to-ref HEAD --show-diff-on-failure
+      - run: uv run pytest
