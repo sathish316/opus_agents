@@ -1,7 +1,8 @@
 import logging
 
-from opus_agent_base.tools.custom_tool import CustomTool
 from opus_agent_base.common.logging_config import console_log
+from opus_agent_base.tools.custom_tool import CustomTool
+from opus_agent_base.tools.skill_tool import SkillTool
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +20,11 @@ class CustomToolsManager:
 
     def initialize_tools(self, custom_tools: list[CustomTool]):
         enabled = []
+        if self.config_manager.get_setting("skills.enabled", False):
+            directory = self.config_manager.get_setting(
+                "skills.directory", ".agents/skills"
+            )
+            SkillTool(directory).initialize_tools(self.agent)
         for custom_tool in custom_tools:
             if self._is_mcp_enabled(custom_tool.config_key):
                 custom_tool.initialize_tools(self.agent)

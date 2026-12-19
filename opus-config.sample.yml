@@ -95,3 +95,8 @@ mcp_config:
         enabled: false
       zoom:
         enabled: false
+
+# Enable only for a trusted skill directory.
+skills:
+  enabled: false
+  directory: .agents/skills
