@@ -16,7 +16,9 @@ from opus_agent_base.tools.openapi_meta_tool import OpenAPIMetaTool
 @pytest.mark.asyncio
 async def test_registration_flags(enabled):
     config, agent, client = Mock(), Mock(), Mock()
-    config.get_setting.return_value = enabled
+    config.get_setting.side_effect = lambda key, default=False: (
+        enabled if key.startswith("mcp_config.") else default
+    )
     custom = Mock(config_key="demo")
     higher = Mock(config_key="demo", initialize_tools=AsyncMock())
     CustomToolsManager(config, None, None, agent).initialize_tools([custom])

@@ -20,6 +20,7 @@ def test_build_with_prompts_and_types(tmp_path):
     path = tmp_path / "prompt.md"
     path.write_text("second")
     builder = AgentBuilder(Mock()).add_instructions_manager()
+    builder.config_manager.get_setting.return_value = False
     builder.instructions_manager.put("a", "first")
     builder.instruction("b", path).set_system_prompt_keys(["a", "b"])
     builder.model_manager = Mock()
@@ -52,6 +53,7 @@ def test_enabled_models():
 @pytest.mark.asyncio
 async def test_manager_without_servers():
     builder = AgentBuilder(Mock()).add_instructions_manager()
+    builder.config_manager.get_setting.return_value = False
     builder.set_system_prompt_keys([])
     builder.model_manager = Mock()
     manager = AgentManager.__wrapped__("demo", builder)
