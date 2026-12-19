@@ -25,45 +25,45 @@ Before starting, ensure you have:
 
 ---
 
-## Create an Opus Agent
+## Create an Magnum Agent
 
 The DeepWork Agent consists of:
-* opus_deepwork_agent/deepwork_agent_builder.py
-* opus_deepwork_agent/deepwork_agent_runner.py
-* opus_deepwork_agent/deepwork_mcp_server_registry.py
+* magnum_deepwork_agent/deepwork_agent_builder.py
+* magnum_deepwork_agent/deepwork_agent_runner.py
+* magnum_deepwork_agent/deepwork_mcp_server_registry.py
 
 System prompts are specified in `prompts/agent/DEEPWORK_AGENT_INSTRUCTIONS.md`
-Configuration is in `opus-config.yaml`
+Configuration is in `magnum-config.yaml`
 
 ---
 
 ## Step 1: Initialize Agent package
 
 ```bash
-mkdir -p opus_deepwork_agent/src/opus_deepwork_agent
-cd opus_deepwork_agent
+mkdir -p magnum_deepwork_agent/src/magnum_deepwork_agent
+cd magnum_deepwork_agent
 uv init .
 ```
 
 ```pyproject.toml
 [project]
-name = "opus-deepwork-agent"
+name = "magnum-deepwork-agent"
 version = "0.1.0"
 description = "DeepWork Agent for managing and scheduling focused work sessions"
 requires-python = ">=3.12"
 dependencies = [
-    "opus-agent-base",
+    "magnum-agent-base",
 ]
 
 [project.scripts]
-opus-deepwork-agent = "opus_deepwork_agent:main"
+magnum-deepwork-agent = "magnum_deepwork_agent:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/opus_deepwork_agent"]
+packages = ["src/magnum_deepwork_agent"]
 ```
 
 ---
@@ -189,11 +189,11 @@ async def run_deepwork_agent():
     deepwork_agent = (
         DeepWorkAgentBuilder(config_manager)
         .name("deepwork-agent")
-        .set_system_prompt_keys(["opus_agent_instruction", "deepwork_agent_instruction"])
+        .set_system_prompt_keys(["magnum_agent_instruction", "deepwork_agent_instruction"])
         .add_instructions_manager()
         .add_model_manager()
         .instruction(
-            "opus_agent_instruction", "prompts/agent/OPUS_AGENT_INSTRUCTIONS.md"
+            "magnum_agent_instruction", "prompts/agent/MAGNUM_AGENT_INSTRUCTIONS.md"
         )
         .instruction(
             "deepwork_agent_instruction", "prompts/agent/DEEPWORK_AGENT_INSTRUCTIONS.md"
@@ -243,7 +243,7 @@ class DeepWorkAgentBuilder:
 
 Add configuration for the DeepWork agent in your main config file.
 
-**File:** `opus-config.yaml`
+**File:** `magnum-config.yaml`
 
 ```yaml
 # Agent Configuration
@@ -282,10 +282,10 @@ mcp_config:
 
 ```python
 def main():
-    """Entry point for the Opus Agents CLI."""
+    """Entry point for the Magnum Agents CLI."""
     try:
         app = create_cli_app(
-            agent_name="Opus Deepwork Agent",
+            agent_name="Magnum Deepwork Agent",
             agent_description="Deepwork Scheduling Agent",
             agent_version="0.1.0",
             agent_runner=run_deepwork_agent,
@@ -311,7 +311,7 @@ uv run main.py
 Another option is to install DeepWork agent globally and run from anywhere
 ```bash
 uv tool install .
-opus-deepwork-agent
+magnum-deepwork-agent
 ```
 
 Test DeepWorkAgent with these prompts:

@@ -1,21 +1,21 @@
 """
-Main entry point for Opus Agents.
+Main entry point for Magnum Agents.
 """
 
 import logging
 import traceback
 
-from opus_agent_base.cli.cli import create_cli_app
-from opus_todo_agent.todo_agent_runner import run_todo_agent
+from magnum_agent_base.cli.cli import create_cli_app
+from magnum_todo_agent.todo_agent_runner import run_todo_agent
 
 logger = logging.getLogger(__name__)
 
 
 def main():
-    """Entry point for the Opus Agents CLI."""
+    """Entry point for the Magnum Agents CLI."""
     try:
         app = create_cli_app(
-            agent_name="Opus Agents",
+            agent_name="Magnum Agents",
             agent_description="AI Agents framework with productivity and collaboration tools",
             agent_version="0.1.0",
             agent_runner=run_todo_agent,

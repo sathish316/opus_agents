@@ -6,10 +6,10 @@ Provide the core agent runtime: an interactive CLI that assembles a PydanticAI-b
 ## Requirements
 
 ### Requirement: Interactive Agent CLI
-The system SHALL provide an interactive CLI (`opus-todo-agent`, or `uv run main.py` locally) that starts an agent session with all configured tools available.
+The system SHALL provide an interactive CLI (`magnum-todo-agent`, or `uv run main.py` locally) that starts an agent session with all configured tools available.
 
 #### Scenario: Start a session
-- **WHEN** the user runs `opus-todo-agent`
+- **WHEN** the user runs `magnum-todo-agent`
 - **THEN** an interactive session starts with the configured model, MCP servers, and tools initialized
 
 ### Requirement: Admin Commands
@@ -20,7 +20,7 @@ The CLI SHALL provide admin commands, including help and status, alongside the c
 - **THEN** the CLI reports the current agent configuration state
 
 ### Requirement: Multi-Agent Framework
-The system SHALL separate a reusable agent framework package (`opus_agent_base`) from concrete agent packages (e.g. the todo agent). The framework SHALL provide a generic `AgentBuilder` that assembles an agent from instructions, prompt templates, MCP servers, custom tools, higher-order tools, and meta tools; each agent package extends it with its own MCP server registry and tools. An example agent package SHALL demonstrate the pattern alongside guides for adding custom and higher-order tools.
+The system SHALL separate a reusable agent framework package (`magnum_agent_base`) from concrete agent packages (e.g. the todo agent). The framework SHALL provide a generic `AgentBuilder` that assembles an agent from instructions, prompt templates, MCP servers, custom tools, higher-order tools, and meta tools; each agent package extends it with its own MCP server registry and tools. An example agent package SHALL demonstrate the pattern alongside guides for adding custom and higher-order tools.
 
 #### Scenario: New agent built on the framework
 - **WHEN** an agent package defines its builder and MCP server registry

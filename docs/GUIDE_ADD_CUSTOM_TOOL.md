@@ -225,7 +225,7 @@ Another option to add custom tools is to add tools to the AgentBuilder in `todo_
 
 Add configuration for your tool in the YAML config file.
 
-**File:** `opus-config.yaml`
+**File:** `magnum-config.yaml`
 
 ```yaml
 mcp_config:

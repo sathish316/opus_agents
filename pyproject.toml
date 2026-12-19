@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "opus-agents"
+name = "magnum-agents"
 version = "0.1.0"
-description = """Opus Agents - AI Agents framework for extending the functionality of MCP servers and tools with custom tool and higher order tools. 
+description = """Magnum Agents - AI Agents framework for extending the functionality of MCP servers and tools with custom tool and higher order tools.
 Collection of Pre-defined Agents and Tools for working with Productivity and Collaboration software"""
 readme = "README.md"
 requires-python = ">=3.12"
@@ -28,8 +28,8 @@ classifiers = [
 
 dependencies = [
     # Local workspace packages
-    "opus-agent-base",
-    "opus-todo-agent",
+    "magnum-agent-base",
+    "magnum-todo-agent",
 ]
 
 [project.optional-dependencies]
@@ -43,13 +43,7 @@ dev = [
 ]
 
 [project.scripts]
-opus-agents = "main:main"
-
-[project.urls]
-Homepage = "https://github.com/sathish316/opus_agents"
-Documentation = "https://github.com/sathish316/opus_agents#readme"
-Repository = "https://github.com/sathish316/opus_agents.git"
-Issues = "https://github.com/sathish316/opus_agents/issues"
+magnum-agents = "main:main"
 
 # Hatchling build configuration
 [tool.hatch.build.targets.wheel]
@@ -94,7 +88,8 @@ disallow_untyped_defs = true
 
 # Pytest configuration
 [tool.pytest.ini_options]
-testpaths = ["opus_agent_base/tests", "opus_todo_agent/tests"]
+pythonpath = ["."]
+testpaths = ["magnum_agent_base/tests", "magnum_todo_agent/tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
@@ -103,10 +98,10 @@ addopts = "-v --tb=short"
 # UV workspace configuration
 [tool.uv.workspace]
 members = [
-    "opus_agent_base",
-    "opus_todo_agent",
+    "magnum_agent_base",
+    "magnum_todo_agent",
 ]
 
 [tool.uv.sources]
-opus-agent-base = { workspace = true }
-opus-todo-agent = { workspace = true }
+magnum-agent-base = { workspace = true }
+magnum-todo-agent = { workspace = true }

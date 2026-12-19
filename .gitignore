@@ -4,3 +4,8 @@ skip
 *.json
 __pycache__
 .DS_Store
+
+.venv/
+!typescript/package*.json
+!typescript/tsconfig.json
+!agent.schema.json

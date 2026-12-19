@@ -6,10 +6,10 @@ Give users a single YAML configuration to control which domains, tool categories
 ## Requirements
 
 ### Requirement: User Config File
-The system SHALL read its configuration from `~/.opusai/opus-config.yml` by default, seeded from a sample config shipped with the project, and SHALL accept a custom config directory and file path.
+The system SHALL read its configuration from `~/.magnumai/magnum-config.yml` by default, seeded from a sample config shipped with the project, and SHALL accept a custom config directory and file path.
 
 #### Scenario: Config loaded at startup
-- **WHEN** the agent starts and `~/.opusai/opus-config.yml` exists
+- **WHEN** the agent starts and `~/.magnumai/magnum-config.yml` exists
 - **THEN** managers initialize from its settings
 
 #### Scenario: Custom config path
@@ -34,7 +34,7 @@ Configuration SHALL support enabling or disabling integrations at domain, catego
 Logging SHALL default to ERROR level and be configurable via the config file, keeping normal sessions quiet.
 
 #### Scenario: Raise log verbosity
-- **WHEN** the user sets a more verbose log level in `opus-config.yml`
+- **WHEN** the user sets a more verbose log level in `magnum-config.yml`
 - **THEN** the agent logs at that level
 
 ### Requirement: Config Commands

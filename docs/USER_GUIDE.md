@@ -45,23 +45,23 @@ source .venv/bin/activate
 4. Initialize config
 
 ```bash
-mkdir -p ~/.opusai
-cp opus_todo_agent/common/opus-config.sample.yml ~/.opusai/opus-config.yml
+mkdir -p ~/.magnumai
+cp magnum-config.sample.yml ~/.magnumai/magnum-config.yml
 ```
 
 5. Configure which model to use
 
-Frontier models can be configured in ~/.opusai/config.yml
+Frontier models can be configured in ~/.magnumai/magnum-config.yml
 ```
 model_config.enabled=true (where provider="openai", model="gpt-5")
 ```
 
-Local models can also be configured and enabled in ~/.opusai/config.yml
+Local models can also be configured and enabled in ~/.magnumai/magnum-config.yml
 ```
 model_config.enabled=true (where provider="ollama", model="qwen3:1.7b-q8_0", is_local=true)
 ```
 
-6. Start Opus CLI
+6. Start Magnum CLI
 
 ```bash
 $ uv run main.py
@@ -70,7 +70,7 @@ $ uv run main.py
 7. Test with a simple command
 > Find open tasks in my todoist project Test
 
-8. Install Opus CLI globally and start it - FIXME
+8. Install Magnum CLI globally and start it - FIXME
 
 ```bash
 uv tool install .
@@ -79,13 +79,13 @@ uv tool install .
 Test installation:
 
 ```bash
-which opus-agents
+which magnum-agents
 
 # Run from any directory
-opus-agents
+magnum-agents
 
 # Run a specific agent
-opus-agents -todo
+magnum-agents -todo
 
 # Test with a simple command
 > Find open tasks in my todoist project Test
@@ -99,7 +99,7 @@ Once installed globally, you can use the agent from any directory:
 
 ```bash
 # Start the interactive CLI from any project directory
-opus-todo-agent
+magnum-todo-agent
 ```
 
 ### Local Usage
@@ -114,7 +114,7 @@ uv run main.py
 # Productivity tools Usage - Todo, Notetaking
 
 ## Todoist
-1. Enable Todoist in ~/.opusai/opus-config.yml
+1. Enable Todoist in ~/.magnumai/magnum-config.yml
 ```
 mcp_config.productivity.todo.todoist.enabled=true
 ```
@@ -124,34 +124,34 @@ mcp_config.productivity.todo.todoist.enabled=true
 TODOIST_API_KEY="your-api-key"
 ```
 
-3. Start/Restart OpusCLI
+3. Start/Restart MagnumCLI
 
 ```
 uv run main.py
 ```
 
-4. Test Todoist from OpusCLI
+4. Test Todoist from MagnumCLI
 
-OpusCLI> Find open tasks in Test project (in Todoist)
+MagnumCLI> Find open tasks in Test project (in Todoist)
 
 > Generate daily review of Todoist tasks
 
 > Generate weekly review of Todoist tasks
 
-The power of OpusCLI is in the advanced workflows that it supports to suit your needs. For custom tools and workflows possible with Todoist, check Custom Tools and Prompt library section
+The power of MagnumCLI is in the advanced workflows that it supports to suit your needs. For custom tools and workflows possible with Todoist, check Custom Tools and Prompt library section
 
-<img src="demo/opus/opus_todoist_2025-11-15 17.20.27.gif">
+<img src="demo/magnum/magnum_todoist_2025-11-15 17.20.27.gif">
 
 ## Obsidian
 Obsidian is a notetaking tool.
-Opus Agents support indexing your notes one-time or periodically and asking questions to your notes
+Magnum Agents support indexing your notes one-time or periodically and asking questions to your notes
 
-1. Enable Obsidian in ~/.opusai/opus-config.yml
+1. Enable Obsidian in ~/.magnumai/magnum-config.yml
 ```
 mcp_config.productivity.notes.obsidian.enabled=true
 ```
 
-2. Configure your vault name and location in ~/.opusai/opus-config.yml
+2. Configure your vault name and location in ~/.magnumai/magnum-config.yml
 ```
 notes:
   obsidian:
@@ -169,25 +169,25 @@ notes:
 3. Install chromadb (vector database) to index and chat with your notes
 https://docs.trychroma.com/docs/overview/getting-started
 
-4. Index your notes. Opus updates only the changes every time you do this operation. It uses a local embedding model that comes by default in Chromadb and your notes are kept secure
+4. Index your notes. Magnum updates only the changes every time you do this operation. It uses a local embedding model that comes by default in Chromadb and your notes are kept secure
 
 ```
- uv run opus_todo_agent/src/opus_todo_agent/background_jobs/notes/obsidian_indexer.py my_personal_notes
+ uv run magnum_todo_agent/src/magnum_todo_agent/background_jobs/notes/obsidian_indexer.py my_personal_notes
 ```
 
-5. Test Obsidian from OpusCLI
+5. Test Obsidian from MagnumCLI
 
-OpusCLI> Ask notes - what is X?
+MagnumCLI> Ask notes - what is X?
 
 For advanced Obsidian workflows, check Custom Tools and Prompt library section
 
-<img src="demo/opus/opus_obsidian_2025-11-15 17.53.32.gif">
+<img src="demo/magnum/magnum_obsidian_2025-11-15 17.53.32.gif">
 
 # Collaboration tools Usage - Mail, Calendar, Chat, Meetings
 
 ## Calendar - Google Calendar
 
-1. Enable Google Calendar in ~/.opusai/opus-config.yml
+1. Enable Google Calendar in ~/.magnumai/magnum-config.yml
 A higher order tool is a special type of custom tool that uses the MCP server to build advanced functionalities.
 
 ```
@@ -215,23 +215,23 @@ GOOGLE_WORKSPACE_MCP_PATH=/path/to/google_workspace_mcp
 OAUTHLIB_INSECURE_TRANSPORT=1
 ```
 
-5. Test Google Calendar from OpusCLI
+5. Test Google Calendar from MagnumCLI
 
-OpusCLI> What meetings do i have tomorrow?
+MagnumCLI> What meetings do i have tomorrow?
 
 > Generate summary of my meetings this week
 
 6. Complete the OAuth handshake flow in your browser
 
-7. The power of OpusCLI is in the advanced Google Calendar workflows that it supports to suit your needs. For advanced tools and workflows possible with Google Calendar, check Custom Tools and Prompt library section
+7. The power of MagnumCLI is in the advanced Google Calendar workflows that it supports to suit your needs. For advanced tools and workflows possible with Google Calendar, check Custom Tools and Prompt library section
 
-<img src="demo/opus/opus_calendar_1_success_2025-11-16 13.12.48.gif">
+<img src="demo/magnum/magnum_calendar_1_success_2025-11-16 13.12.48.gif">
 
 ## Calendar - Clockwise
 
 In case your Google workspace permission does not allow you to use Google calendar, Clockwise provides Remote MCP servers with access to your Calendar and more optimization tools.
 
-1. Enable Calendar in ~/.opusai/opus-config.yml
+1. Enable Calendar in ~/.magnumai/magnum-config.yml
 A higher order tool is a special type of custom tool that uses the MCP server to build advanced functionalities.
 
 ```
@@ -239,16 +239,16 @@ mcp_config.productivity.calendar.clockwise.enabled=true
 mcp_config.productivity.calendar.clockwise.higher_order_tools.enabled=true
 ```
 
-2. Clockwise does not require any additional work other than OAuth handshake. Start OpusCLI and Complete the OAuth handshake flow in your browser
+2. Clockwise does not require any additional work other than OAuth handshake. Start MagnumCLI and Complete the OAuth handshake flow in your browser
 
-3. Test Clockwise from OpusCLI
+3. Test Clockwise from MagnumCLI
 
-OpusCLI> What meetings do i have tomorrow?
+MagnumCLI> What meetings do i have tomorrow?
 
-The power of OpusCLI is in the advanced and hackable Clockwise workflows that it supports to suit your needs. For advanced tools and workflows possible with Clockwise, check Custom Tools and Prompt library section
+The power of MagnumCLI is in the advanced and hackable Clockwise workflows that it supports to suit your needs. For advanced tools and workflows possible with Clockwise, check Custom Tools and Prompt library section
 
 ## Chat - Slack
-1. Enable Slack in ~/.opusai/opus-config.yml
+1. Enable Slack in ~/.magnumai/magnum-config.yml
 ```
 mcp_config.productivity.chat.slack.enabled=true
 ```
@@ -282,20 +282,20 @@ Configure tokens in ENV:
 SLACK_MCP_XOXP_TOKEN=<your-token>
 ```
 
-4. For advanced features, OpusCLI supports the following config to guide Opus about your specific teams and projects and their corresponding Slack channels:
+4. For advanced features, MagnumCLI supports the following config to guide Magnum about your specific teams and projects and their corresponding Slack channels:
 
 ```
 chat.slack.project_to_channels.phoenix=["phoenix-dev","phoenix-product"]
 chat.slack.team_to_channels.neo=["neo-dev","neo-alerts"]
 ```
 
-5. OpusCLI supports Local LLMs to secure Slack data. In order to use Local LLM with Slack, configure:
+5. MagnumCLI supports Local LLMs to secure Slack data. In order to use Local LLM with Slack, configure:
 
 ```
 chat.slack.use_local_model=true
 ```
 
-6. Test Slack from OpusSLI
+6. Test Slack from MagnumSLI
 
 > Update me on the recent messages in Test slack channel
 
@@ -303,13 +303,13 @@ chat.slack.use_local_model=true
 
 > Brief me about Test team's slack channels from last one week
 
-<img src="demo/opus/opus_slack_2025-11-16 13.34.44.gif">
+<img src="demo/magnum/magnum_slack_2025-11-16 13.34.44.gif">
 
 ## Meetings Recording and Transcript - Zoom and Loom
 
-OpusCLI does not direcly integrate with Zoom or Loom APIs. It expects you to download the transcript in a specific location and uses a Local model to answer follow-up questions about the meeting
+MagnumCLI does not direcly integrate with Zoom or Loom APIs. It expects you to download the transcript in a specific location and uses a Local model to answer follow-up questions about the meeting
 
-1. Enable Zoom or Loom in ~/.opusai/opus-config.yml
+1. Enable Zoom or Loom in ~/.magnumai/magnum-config.yml
 ```
 mcp_config.productivity.meeting_transcript.zoom.enabled=true
 mcp_config.productivity.meeting_transcript.loom.enabled=true
@@ -319,9 +319,9 @@ mcp_config.productivity.meeting_transcript.loom.enabled=true
 ```
 meeting_transcript:
   zoom:
-    storage_dir: "~/tmp/opusai/data/zoom"
+    storage_dir: "~/tmp/magnumai/data/zoom"
   loom:
-    storage_dir: "~/tmp/opusai/data/loom"
+    storage_dir: "~/tmp/magnumai/data/loom"
 ```
 
 3. This step is for additional security. Enable local models and token limit for Meeting transcripts. 
@@ -335,15 +335,15 @@ meeting_transcript:
     max_transcript_size: 32000
 ```
 
-4. Go to zoom and download meeting transcript to ~/tmp/opusai/data/zoom. Zoom meetings have *.vtt extension. If your meeting is is abc13371337, the filename where the transcript should be stored is ~/tmp/opusai/data/zoom/abc13371337.vtt
+4. Go to zoom and download meeting transcript to ~/tmp/magnumai/data/zoom. Zoom meetings have *.vtt extension. If your meeting is is abc13371337, the filename where the transcript should be stored is ~/tmp/magnumai/data/zoom/abc13371337.vtt
 
 To download transcript: Go to zoom.com > Sign-in > Recordings & Transcripts > Click on meeting id > Click on Audio transcript download
 
-5. Go to loom and download meeting transcript to ~/tmp/opusai/data/loom. Loom meetings have *.srt extension. If your meeting is is abc13371337, the filename where the transcript should be stored is ~/tmp/opusai/data/loom/abc13371337.srt
+5. Go to loom and download meeting transcript to ~/tmp/magnumai/data/loom. Loom meetings have *.srt extension. If your meeting is is abc13371337, the filename where the transcript should be stored is ~/tmp/magnumai/data/loom/abc13371337.srt
 
 To download transcript: Go to loom.com > Sign-in > Click on meeting > View Recording > Transcript > Download
 
-6. Test Zoom or Loom on OpusAI
+6. Test Zoom or Loom on MagnumAI
 
 > Ask question about meeting id 123 - Summarize the meeting
 

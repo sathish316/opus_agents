@@ -46,7 +46,7 @@ Tech stacks used are:
 
 **Adding Sub-Agents:**
 
-Check zoom_tools.py and zoom_assistant.py in opus_todo_agent for patterns to add Sub-Agent with its own model, prompts etc.
+Check zoom_tools.py and zoom_assistant.py in magnum_todo_agent for patterns to add Sub-Agent with its own model, prompts etc.
 Similar patterns are used in multiple places
 
 **Adding New Agent:**

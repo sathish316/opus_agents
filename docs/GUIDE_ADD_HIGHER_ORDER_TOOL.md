@@ -72,7 +72,7 @@ MCP servers added to the agent are loaded on startup and are made available as t
 
 ### 3. Enable Clockwise MCP server and tools
 
-**File:** `opus-config.yaml`
+**File:** `magnum-config.yaml`
 
 ```yaml
 mcp_config:

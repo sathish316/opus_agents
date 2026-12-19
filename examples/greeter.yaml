@@ -1,0 +1,8 @@
+version: 1
+name: greeter
+instructions: Use greet to welcome the person by name.
+model: openai/gpt-4o-mini
+tools:
+  - plugin: custom/greet
+    options:
+      prefix: Hello
