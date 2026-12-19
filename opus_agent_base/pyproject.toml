@@ -2,6 +2,9 @@
 name = "opus-agent-base"
 version = "0.1.0"
 description = "Base framework for Opus AI Agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Sathish", email = "sathish316@gmail.com" }
 ]

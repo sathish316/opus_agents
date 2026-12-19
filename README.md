@@ -87,23 +87,7 @@ If your favourite software or custom workflow is not present here, please see th
 
 ## Release
 
-To build opus_agent_base and release locally:
-
-```bash
-# build wheel file
-cd opus_agent_base
-uv run python -m build
-uv pip install -e
-
-# go to target project and install from wheel file
-uv add /path/to/dist/opus_agent_base-*.whl
-```
-
-To build opus_agent_base and release to PyPI:
-TODO
-
-To use opus_agent_base from another Python project:
-TODO
+See [RELEASE_README.md](RELEASE_README.md) for local builds and PyPI publishing.
 
 ## License
 
