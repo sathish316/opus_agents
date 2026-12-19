@@ -31,4 +31,5 @@ uv run --isolated --no-project --with dist/*.whl python -c 'import opus_agent_ba
 - [ ] Review the build artifact and approve the deployment. PyPI files
       cannot be overwritten. Use a fresh version for any corrections.
 - [ ] Verify from another project with `uv add opus-agent-base==0.1.0`
-      (substitute the released version) and `uv run opus-agent-base --help`.
+      (substitute the released version) and `uv run opus-agent-base --help` after placing a reviewed copy of
+      `opus-config.sample.yml` at `~/.opusai/opus-config.yml`.
