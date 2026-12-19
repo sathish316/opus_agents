@@ -3,6 +3,7 @@ import logging
 from opus_agent_base.agent.agent_builder import AgentBuilder
 from opus_agent_base.agent.agent_manager import AgentManager
 from opus_agent_base.common.logging_config import console_log, quick_setup
+from opus_agent_base.common.tracing import configure_tracing
 
 logger = logging.getLogger(__name__)
 
@@ -16,9 +17,12 @@ class AgentRunner:
         self.agent_manager = None
         self.agent = None
         self._setup_logging()
+        configure_tracing()
 
     def _setup_logging(self):
-        log_level = self.agent_builder.config_manager.get_setting("debug.log_level", "ERROR")
+        log_level = self.agent_builder.config_manager.get_setting(
+            "debug.log_level", "ERROR"
+        )
         quick_setup(log_level=log_level)
 
     async def run_agent(self):
@@ -28,8 +32,7 @@ class AgentRunner:
             # Initialize Agent
             if self.agent is None:
                 self.agent_manager = AgentManager(
-                  self.agent_builder.name,
-                  self.agent_builder
+                    self.agent_builder.name, self.agent_builder
                 )
                 await self.agent_manager.initialize_agent()
                 self.agent = self.agent_manager.get_agent()
@@ -42,6 +45,7 @@ class AgentRunner:
             logger.error("Exception running agent:")
             for e in eg.exceptions:
                 import traceback
+
                 traceback.print_exception(e)
             raise
         except KeyboardInterrupt:
