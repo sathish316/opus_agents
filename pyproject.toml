@@ -57,11 +57,12 @@ packages = ["main.py"]
 only-include = ["main.py"]
 
 [tool.hatch.build.targets.sdist]
+# The leading / keeps same-named files in subfolders, such as the skills repos, out
 include = [
-    "main.py",
-    "README.md",
-    "LICENSE",
-    "pyproject.toml",
+    "/main.py",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
 ]
 
 # Black formatter configuration
@@ -73,6 +74,8 @@ target-version = ['py312']
 [tool.ruff]
 target-version = "py312"
 line-length = 88
+# Skills repos checked out by .agents/install-skills.sh are not this repo's code
+extend-exclude = [".agents/skills-repos"]
 
 [tool.ruff.lint]
 select = [
